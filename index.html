@@ -277,7 +277,7 @@ var T = {
   }
 };
 
-var lang = 'fr';
+var lang = 'en';
 
 function setLang(l) {
   lang = l;
@@ -366,7 +366,7 @@ document.getElementById('rr').addEventListener('input', updateCalc);
 document.getElementById('ry').addEventListener('input', updateCalc);
 document.getElementById('rm').addEventListener('input', updateCalc);
 
-updateCalc();
+setLang('fr');
 
 var obs = new IntersectionObserver(function(entries) {
   entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
