@@ -93,28 +93,74 @@ footer { border-top: 1px solid var(--border); padding: 1.6rem 2rem; display: fle
   </div>
 </nav>
 
-<div class="hero">
+<!-- COMPACT HERO -->
+<div class="hero" style="padding:2.5rem 2rem 1.5rem;">
   <div class="eyebrow" data-i18n="eyebrow">The eighth wonder of the world</div>
-  <h1>
+  <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:0.6rem;">
     <span data-i18n="h1a">Money that</span>
-    <em data-i18n="h1b"> earns money</em><br>
+    <em data-i18n="h1b"> earns money</em>
     <span data-i18n="h1c">while you sleep.</span>
   </h1>
-  <p class="hero-sub" data-i18n="hero-sub">Compound interest is the most powerful force in personal finance. Your returns generate their own returns — and the effect snowballs over time.</p>
-  <div class="hero-cta">
-    <a href="#calculator" class="btn-primary" data-i18n="cta1">Try the calculator</a>
-    <a href="#how" class="btn-ghost" data-i18n="cta2">How it works →</a>
-  </div>
+  <p class="hero-sub" style="margin-bottom:0;font-size:14px;" data-i18n="hero-sub">Compound interest is the most powerful force in personal finance. Your returns generate their own returns — and the effect snowballs over time.</p>
 </div>
 
-<div style="max-width:760px;margin:0 auto;padding:0 2rem 4rem;">
+<!-- CALCULATOR — above the fold -->
+<section class="section" id="calculator" style="padding-top:2rem;">
+  <div class="calc-layout">
+    <div>
+      <div class="ctrl-group">
+        <div class="ctrl">
+          <label><span data-i18n="lp">Initial investment</span><strong id="vp">€10,000</strong></label>
+          <input type="range" id="rp" min="1000" max="100000" step="1000" value="10000">
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="lr">Annual rate</span><strong id="vr">7%</strong></label>
+          <input type="range" id="rr" min="1" max="15" step="0.5" value="7">
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="ly">Time period</span><strong id="vy">20 yrs</strong></label>
+          <input type="range" id="ry" min="1" max="40" step="1" value="20">
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="lm">Monthly addition</span><strong id="vm">€0/mo</strong></label>
+          <input type="range" id="rm" min="0" max="2000" step="50" value="0">
+        </div>
+      </div>
+      <div class="results">
+        <div class="res-card accent">
+          <div class="rlabel" data-i18n="rb">Final balance</div>
+          <div class="rval" id="rb">€38,697</div>
+        </div>
+        <div class="res-card">
+          <div class="rlabel" data-i18n="rc">Total contributed</div>
+          <div class="rval" id="rc">€10,000</div>
+        </div>
+        <div class="res-card">
+          <div class="rlabel" data-i18n="ri">Interest earned</div>
+          <div class="rval" id="ri">€28,697</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="chart-wrap"><canvas id="chart"></canvas></div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#c5c3be;"></span><span data-i18n="lc">Contributed</span></span>
+        <span><span class="ldot" style="background:#1a7a4a;"></span><span data-i18n="lt">Total balance</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div style="max-width:760px;margin:0 auto;padding:0 2rem 3rem;">
   <div class="stat-strip reveal">
-    <div class="stat-cell"><span class="num">x3.9</span><span class="lbl" data-i18n="stat1">10k over 20 yrs at 7%</span></div>
-    <div class="stat-cell"><span class="num">x7.6</span><span class="lbl" data-i18n="stat2">10k over 30 yrs at 7%</span></div>
+    <div class="stat-cell"><span class="num">×3.9</span><span class="lbl" data-i18n="stat1">€10k over 20 yrs at 7%</span></div>
+    <div class="stat-cell"><span class="num">×7.6</span><span class="lbl" data-i18n="stat2">€10k over 30 yrs at 7%</span></div>
     <div class="stat-cell"><span class="num">72/r</span><span class="lbl" data-i18n="stat3">Years to double (rule of 72)</span></div>
   </div>
 </div>
 
+<!-- HOW IT WORKS -->
 <section class="section" id="how">
   <div class="reveal">
     <div class="section-tag" data-i18n="hiw-tag">How it works</div>
@@ -124,8 +170,8 @@ footer { border-top: 1px solid var(--border); padding: 1.6rem 2rem; display: fle
       <div class="formula-eq"><span>A</span> = P (1 + r)<sup>n</sup></div>
       <div class="formula-vars">
         <div><b>A</b> <span data-i18n="va">= Final balance</span></div>
-        <div><b>P</b> <span data-i18n="vp">= Principal (start)</span></div>
-        <div><b>r</b> <span data-i18n="vr">= Annual rate</span></div>
+        <div><b>P</b> <span data-i18n="vp2">= Principal (start)</span></div>
+        <div><b>r</b> <span data-i18n="vr2">= Annual rate</span></div>
         <div><b>n</b> <span data-i18n="vn">= Years</span></div>
       </div>
     </div>
@@ -150,54 +196,6 @@ footer { border-top: 1px solid var(--border); padding: 1.6rem 2rem; display: fle
       <div class="step-num" data-i18n="s4n">04 — Repeat</div>
       <h3 data-i18n="s4h">Watch it snowball</h3>
       <p data-i18n="s4p">Each year the effect accelerates. Early years look flat. Later years go nearly vertical. Time is your greatest asset.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="calculator">
-  <div class="section-tag reveal" data-i18n="calc-tag">Interactive calculator</div>
-  <h2 class="reveal" data-i18n="calc-h2">See your money grow.</h2>
-  <div class="calc-layout">
-    <div>
-      <div class="ctrl-group reveal">
-        <div class="ctrl">
-          <label><span data-i18n="lp">Initial investment</span><strong id="vp">10,000</strong></label>
-          <input type="range" id="rp" min="1000" max="100000" step="1000" value="10000">
-        </div>
-        <div class="ctrl">
-          <label><span data-i18n="lr">Annual rate</span><strong id="vr">7%</strong></label>
-          <input type="range" id="rr" min="1" max="15" step="0.5" value="7">
-        </div>
-        <div class="ctrl">
-          <label><span data-i18n="ly">Time period</span><strong id="vy">20 yrs</strong></label>
-          <input type="range" id="ry" min="1" max="40" step="1" value="20">
-        </div>
-        <div class="ctrl">
-          <label><span data-i18n="lm">Monthly addition</span><strong id="vm">0/mo</strong></label>
-          <input type="range" id="rm" min="0" max="2000" step="50" value="0">
-        </div>
-      </div>
-      <div class="results reveal">
-        <div class="res-card accent">
-          <div class="rlabel" data-i18n="rb">Final balance</div>
-          <div class="rval" id="rb">38,697</div>
-        </div>
-        <div class="res-card">
-          <div class="rlabel" data-i18n="rc">Total contributed</div>
-          <div class="rval" id="rc">10,000</div>
-        </div>
-        <div class="res-card">
-          <div class="rlabel" data-i18n="ri">Interest earned</div>
-          <div class="rval" id="ri">28,697</div>
-        </div>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="chart-wrap"><canvas id="chart"></canvas></div>
-      <div class="legend">
-        <span><span class="ldot" style="background:#c5c3be;"></span><span data-i18n="lc">Contributed</span></span>
-        <span><span class="ldot" style="background:#1a7a4a;"></span><span data-i18n="lt">Total balance</span></span>
-      </div>
     </div>
   </div>
 </section>
@@ -237,7 +235,7 @@ var T = {
     stat1:"10k over 20 yrs at 7%", stat2:"10k over 30 yrs at 7%", stat3:"Years to double (rule of 72)",
     "hiw-tag":"How it works", "hiw-h2":"Interest on interest on interest.",
     "hiw-p":"With simple interest you earn a fixed sum each year on your principal alone. With compound interest, every year's gains are added to your balance — next year you earn interest on a larger amount. The snowball grows.",
-    va:"= Final balance", vp:"= Principal (start)", vr:"= Annual rate", vn:"= Years",
+    va:"= Final balance", vp:"= Principal (start)", vp2:"= Principal (start)", vr:"= Annual rate", vr2:"= Annual rate", vn:"= Years",
     s1n:"01 — Invest", s1h:"Plant the seed", s1p:"Deposit your initial capital. Even a modest sum becomes meaningful over time — starting matters more than the amount.",
     s2n:"02 — Earn", s2h:"Earn your first returns", s2p:"Your money earns interest at the chosen rate — annually, quarterly, monthly. Those returns land in your account.",
     s3n:"03 — Compound", s3h:"Reinvest automatically", s3p:"Those returns are now part of your balance. Next cycle they earn interest too. Your money starts working for you.",
@@ -261,7 +259,7 @@ var T = {
     stat1:"10k sur 20 ans \u00e0 7%", stat2:"10k sur 30 ans \u00e0 7%", stat3:"Ann\u00e9es pour doubler (r\u00e8gle des 72)",
     "hiw-tag":"Comment \u00e7a marche", "hiw-h2":"Des int\u00e9r\u00eats sur les int\u00e9r\u00eats sur les int\u00e9r\u00eats.",
     "hiw-p":"Avec les int\u00e9r\u00eats simples, vous gagnez une somme fixe chaque ann\u00e9e sur votre seul capital. Avec les int\u00e9r\u00eats compos\u00e9s, les gains de chaque ann\u00e9e s'ajoutent au solde — l'ann\u00e9e suivante vous gagnez des int\u00e9r\u00eats sur un montant plus \u00e9lev\u00e9. La boule de neige grossit.",
-    va:"= Solde final", vp:"= Capital initial", vr:"= Taux annuel", vn:"= Ann\u00e9es",
+    va:"= Solde final", vp:"= Capital initial", vp2:"= Capital initial", vr:"= Taux annuel", vr2:"= Taux annuel", vn:"= Ann\u00e9es",
     s1n:"01 — Investir", s1h:"Planter la graine", s1p:"D\u00e9posez votre capital de d\u00e9part. M\u00eame un montant modeste devient significatif avec le temps — commencer importe plus que le montant.",
     s2n:"02 — Gagner", s2h:"Obtenir vos premiers rendements", s2p:"Votre argent rapporte des int\u00e9r\u00eats au taux choisi — annuellement, trimestriellement, mensuellement. Ces rendements sont cr\u00e9dit\u00e9s sur votre compte.",
     s3n:"03 — Composer", s3h:"R\u00e9investir automatiquement", s3p:"Ces rendements font d\u00e9sormais partie de votre solde. Au prochain cycle, ils rapportent des int\u00e9r\u00eats \u00e0 leur tour. Votre argent commence \u00e0 travailler pour vous.",

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compound Interest</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #faf9f7; --surface: #f2f0ec; --border: #e2dfd8;
+  --text: #1a1917; --muted: #6b6860; --green: #1a7a4a;
+  --green-light: #e8f5ee; --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6; min-height: 100vh; }
+nav { position: sticky; top: 0; z-index: 50; background: rgba(250,249,247,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 56px; }
+.nav-logo { font-family: var(--serif); font-size: 1.1rem; }
+.nav-logo em { font-style: italic; color: var(--green); }
+.lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.lang-btn { background: none; border: none; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; padding: 6px 16px; cursor: pointer; color: var(--muted); transition: all 0.18s; }
+.lang-btn.active { background: var(--green); color: #fff; border-radius: 6px; }
+.lang-btn:not(.active):hover { color: var(--text); }
+.hero { max-width: 760px; margin: 0 auto; padding: 5rem 2rem 2.5rem; text-align: center; }
+.eyebrow { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); background: var(--green-light); border: 1px solid rgba(26,122,74,0.2); border-radius: 100px; padding: 4px 14px; margin-bottom: 1.5rem; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.6rem,6vw,4rem); line-height: 1.08; margin-bottom: 1.2rem; }
+.hero h1 em { font-style: italic; color: var(--green); }
+.hero-sub { font-size: 16px; color: var(--muted); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.75; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { background: var(--green); color: #fff; border: none; font-family: var(--sans); font-size: 14px; font-weight: 500; padding: 12px 24px; border-radius: 8px; cursor: pointer; text-decoration: none; transition: opacity 0.15s, transform 0.15s; display: inline-block; }
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-ghost { background: none; color: var(--muted); border: 1px solid var(--border); font-family: var(--sans); font-size: 14px; padding: 12px 24px; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.15s, color 0.15s; }
+.btn-ghost:hover { border-color: var(--text); color: var(--text); }
+.stat-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; max-width: 760px; margin: 0 auto; }
+.stat-cell { background: var(--bg); padding: 1.4rem 1rem; text-align: center; }
+.stat-cell .num { font-family: var(--serif); font-size: 1.9rem; color: var(--green); display: block; line-height: 1; margin-bottom: 4px; }
+.stat-cell .lbl { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.section { max-width: 760px; margin: 0 auto; padding: 4rem 2rem; border-top: 1px solid var(--border); }
+.section-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 0.6rem; }
+.section h2 { font-family: var(--serif); font-size: clamp(1.6rem,3vw,2.1rem); margin-bottom: 0.8rem; line-height: 1.15; }
+.section-body { color: var(--muted); max-width: 580px; line-height: 1.8; margin-bottom: 1.8rem; }
+.formula-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: 10px; padding: 1.6rem 2rem; margin-bottom: 2rem; }
+.formula-eq { font-family: var(--serif); font-size: 1.8rem; margin-bottom: 1rem; }
+.formula-eq span { color: var(--green); }
+.formula-vars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 2rem; font-size: 13px; color: var(--muted); }
+.formula-vars b { color: var(--green); font-family: var(--serif); font-size: 1rem; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.step { background: var(--bg); padding: 1.6rem; transition: background 0.15s; }
+.step:hover { background: var(--surface); }
+.step-num { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--green); text-transform: uppercase; margin-bottom: 0.4rem; }
+.step h3 { font-family: var(--serif); font-size: 1.05rem; margin-bottom: 0.35rem; }
+.step p { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0; }
+.calc-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem; align-items: start; }
+.ctrl-group { display: flex; flex-direction: column; gap: 1.2rem; }
+.ctrl label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.ctrl label strong { font-weight: 600; color: var(--green); font-size: 13px; }
+input[type=range] { -webkit-appearance: none; width: 100%; height: 3px; background: var(--border); border-radius: 3px; outline: none; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--green); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.18); cursor: pointer; transition: transform 0.12s; }
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--green); border: 2px solid #fff; cursor: pointer; }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1.4rem; }
+.res-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+.res-card.accent { grid-column: 1/-1; background: var(--green-light); border-color: rgba(26,122,74,0.25); }
+.rlabel { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.rval { font-family: var(--serif); font-size: 1.4rem; color: var(--text); }
+.res-card.accent .rval { color: var(--green); }
+.chart-wrap { position: relative; height: 280px; width: 100%; }
+.legend { display: flex; gap: 18px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.ldot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.insights { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.insight { background: var(--bg); padding: 1.4rem 1.6rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: background 0.15s; }
+.insight:hover { background: var(--surface); }
+.insight-icon { width: 34px; height: 34px; flex-shrink: 0; background: var(--green-light); border: 1px solid rgba(26,122,74,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--green); font-family: var(--serif); font-size: 1rem; }
+.insight h3 { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.insight p { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0; }
+footer { border-top: 1px solid var(--border); padding: 1.6rem 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+.footer-logo { font-family: var(--serif); font-size: 1rem; color: var(--text); }
+.footer-logo em { font-style: italic; color: var(--green); }
+@media (max-width: 600px) { .calc-layout, .steps { grid-template-columns: 1fr; } .stat-strip { grid-template-columns: 1fr; } }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">compound<em>.</em></div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+  </div>
+</nav>
+
+<!-- COMPACT HERO -->
+<div class="hero" style="padding:2.5rem 2rem 1.5rem;">
+  <div class="eyebrow" data-i18n="eyebrow">The eighth wonder of the world</div>
+  <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:0.6rem;">
+    <span data-i18n="h1a">Money that</span>
+    <em data-i18n="h1b"> earns money</em>
+    <span data-i18n="h1c">while you sleep.</span>
+  </h1>
+  <p class="hero-sub" style="margin-bottom:0;font-size:14px;" data-i18n="hero-sub">Compound interest is the most powerful force in personal finance. Your returns generate their own returns — and the effect snowballs over time.</p>
+</div>
+
+<!-- CALCULATOR — above the fold -->
+<section class="section" id="calculator" style="padding-top:2rem;">
+  <div class="calc-layout">
+    <div>
+      <div class="ctrl-group">
+        <div class="ctrl">
+          <label><span data-i18n="lp">Initial investment</span><strong id="vp">€10,000</strong></label>
+          <input type="range" id="rp" min="1000" max="100000" step="1000" value="10000">
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="lr">Annual rate</span><strong id="vr">7%</strong></label>
+          <input type="range" id="rr" min="1" max="15" step="0.5" value="7">
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="ly">Time period</span><strong id="vy">20 yrs</strong></label>
+          <input type="range" id="ry" min="1" max="40" step="1" value="20">
+        </div>
+        <div class="ctrl">
+          <label><span data-i18n="lm">Monthly addition</span><strong id="vm">€0/mo</strong></label>
+          <input type="range" id="rm" min="0" max="2000" step="50" value="0">
+        </div>
+      </div>
+      <div class="results">
+        <div class="res-card accent">
+          <div class="rlabel" data-i18n="rb">Final balance</div>
+          <div class="rval" id="rb">€38,697</div>
+        </div>
+        <div class="res-card">
+          <div class="rlabel" data-i18n="rc">Total contributed</div>
+          <div class="rval" id="rc">€10,000</div>
+        </div>
+        <div class="res-card">
+          <div class="rlabel" data-i18n="ri">Interest earned</div>
+          <div class="rval" id="ri">€28,697</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="chart-wrap"><canvas id="chart"></canvas></div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#c5c3be;"></span><span data-i18n="lc">Contributed</span></span>
+        <span><span class="ldot" style="background:#1a7a4a;"></span><span data-i18n="lt">Total balance</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div style="max-width:760px;margin:0 auto;padding:0 2rem 3rem;">
+  <div class="stat-strip reveal">
+    <div class="stat-cell"><span class="num">×3.9</span><span class="lbl" data-i18n="stat1">€10k over 20 yrs at 7%</span></div>
+    <div class="stat-cell"><span class="num">×7.6</span><span class="lbl" data-i18n="stat2">€10k over 30 yrs at 7%</span></div>
+    <div class="stat-cell"><span class="num">72/r</span><span class="lbl" data-i18n="stat3">Years to double (rule of 72)</span></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="reveal">
+    <div class="section-tag" data-i18n="hiw-tag">How it works</div>
+    <h2 data-i18n="hiw-h2">Interest on interest on interest.</h2>
+    <p class="section-body" data-i18n="hiw-p">With simple interest you earn a fixed sum each year on your principal alone. With compound interest, every year's gains are added to your balance — next year you earn interest on a larger amount. The snowball grows.</p>
+    <div class="formula-box">
+      <div class="formula-eq"><span>A</span> = P (1 + r)<sup>n</sup></div>
+      <div class="formula-vars">
+        <div><b>A</b> <span data-i18n="va">= Final balance</span></div>
+        <div><b>P</b> <span data-i18n="vp2">= Principal (start)</span></div>
+        <div><b>r</b> <span data-i18n="vr2">= Annual rate</span></div>
+        <div><b>n</b> <span data-i18n="vn">= Years</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-num" data-i18n="s1n">01 — Invest</div>
+      <h3 data-i18n="s1h">Plant the seed</h3>
+      <p data-i18n="s1p">Deposit your initial capital. Even a modest sum becomes meaningful over time — starting matters more than the amount.</p>
+    </div>
+    <div class="step">
+      <div class="step-num" data-i18n="s2n">02 — Earn</div>
+      <h3 data-i18n="s2h">Earn your first returns</h3>
+      <p data-i18n="s2p">Your money earns interest at the chosen rate — annually, quarterly, monthly. Those returns land in your account.</p>
+    </div>
+    <div class="step">
+      <div class="step-num" data-i18n="s3n">03 — Compound</div>
+      <h3 data-i18n="s3h">Reinvest automatically</h3>
+      <p data-i18n="s3p">Those returns are now part of your balance. Next cycle they earn interest too. Your money starts working for you.</p>
+    </div>
+    <div class="step">
+      <div class="step-num" data-i18n="s4n">04 — Repeat</div>
+      <h3 data-i18n="s4h">Watch it snowball</h3>
+      <p data-i18n="s4p">Each year the effect accelerates. Early years look flat. Later years go nearly vertical. Time is your greatest asset.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-tag reveal" data-i18n="ins-tag">Key insights</div>
+  <h2 class="reveal" data-i18n="ins-h2">Three things to remember.</h2>
+  <div class="insights reveal">
+    <div class="insight">
+      <div class="insight-icon">t</div>
+      <div><h3 data-i18n="i1h">Time beats amount</h3><p data-i18n="i1p">Investing 5k at 25 outperforms 10k at 35. Starting early is the single most impactful financial decision you can make.</p></div>
+    </div>
+    <div class="insight">
+      <div class="insight-icon">r</div>
+      <div><h3 data-i18n="i2h">Rate matters long-term</h3><p data-i18n="i2p">Going from 5% to 8% feels small. Over 30 years it can double your outcome. Always seek the best available rate.</p></div>
+    </div>
+    <div class="insight">
+      <div class="insight-icon">-</div>
+      <div><h3 data-i18n="i3h">Debt works in reverse</h3><p data-i18n="i3p">The same exponential force applies to debt. High-interest loans compound against you. Clear them before you invest.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">compound<em>.</em></div>
+  <div data-i18n="footer">A simple illustration of a powerful principle.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var T = {
+  en: {
+    eyebrow:"The eighth wonder of the world",
+    h1a:"Money that", h1b:" earns money", h1c:"while you sleep.",
+    "hero-sub":"Compound interest is the most powerful force in personal finance. Your returns generate their own returns — and the effect snowballs over time.",
+    cta1:"Try the calculator", cta2:"How it works \u2192",
+    stat1:"10k over 20 yrs at 7%", stat2:"10k over 30 yrs at 7%", stat3:"Years to double (rule of 72)",
+    "hiw-tag":"How it works", "hiw-h2":"Interest on interest on interest.",
+    "hiw-p":"With simple interest you earn a fixed sum each year on your principal alone. With compound interest, every year's gains are added to your balance — next year you earn interest on a larger amount. The snowball grows.",
+    va:"= Final balance", vp:"= Principal (start)", vp2:"= Principal (start)", vr:"= Annual rate", vr2:"= Annual rate", vn:"= Years",
+    s1n:"01 — Invest", s1h:"Plant the seed", s1p:"Deposit your initial capital. Even a modest sum becomes meaningful over time — starting matters more than the amount.",
+    s2n:"02 — Earn", s2h:"Earn your first returns", s2p:"Your money earns interest at the chosen rate — annually, quarterly, monthly. Those returns land in your account.",
+    s3n:"03 — Compound", s3h:"Reinvest automatically", s3p:"Those returns are now part of your balance. Next cycle they earn interest too. Your money starts working for you.",
+    s4n:"04 — Repeat", s4h:"Watch it snowball", s4p:"Each year the effect accelerates. Early years look flat. Later years go nearly vertical. Time is your greatest asset.",
+    "calc-tag":"Interactive calculator", "calc-h2":"See your money grow.",
+    lp:"Initial investment", lr:"Annual rate", ly:"Time period", lm:"Monthly addition",
+    rb:"Final balance", rc:"Total contributed", ri:"Interest earned",
+    lc:"Contributed", lt:"Total balance",
+    "ins-tag":"Key insights", "ins-h2":"Three things to remember.",
+    i1h:"Time beats amount", i1p:"Investing 5k at 25 outperforms 10k at 35. Starting early is the single most impactful financial decision you can make.",
+    i2h:"Rate matters long-term", i2p:"Going from 5% to 8% feels small. Over 30 years it can double your outcome. Always seek the best available rate.",
+    i3h:"Debt works in reverse", i3p:"The same exponential force applies to debt. High-interest loans compound against you. Clear them before you invest.",
+    footer:"A simple illustration of a powerful principle.",
+    yrs:"yrs", mo:"/mo", cur:"", now:"Now", yr:"Yr "
+  },
+  fr: {
+    eyebrow:"La huiti\u00e8me merveille du monde",
+    h1a:"L'argent qui", h1b:" g\u00e9n\u00e8re de l'argent", h1c:"pendant que vous dormez.",
+    "hero-sub":"Les int\u00e9r\u00eats compos\u00e9s sont la force la plus puissante en finance personnelle. Vos rendements g\u00e9n\u00e8rent eux-m\u00eames des rendements — et l'effet boule de neige s'amplifie avec le temps.",
+    cta1:"Essayer la calculatrice", cta2:"Comment \u00e7a marche \u2192",
+    stat1:"10k sur 20 ans \u00e0 7%", stat2:"10k sur 30 ans \u00e0 7%", stat3:"Ann\u00e9es pour doubler (r\u00e8gle des 72)",
+    "hiw-tag":"Comment \u00e7a marche", "hiw-h2":"Des int\u00e9r\u00eats sur les int\u00e9r\u00eats sur les int\u00e9r\u00eats.",
+    "hiw-p":"Avec les int\u00e9r\u00eats simples, vous gagnez une somme fixe chaque ann\u00e9e sur votre seul capital. Avec les int\u00e9r\u00eats compos\u00e9s, les gains de chaque ann\u00e9e s'ajoutent au solde — l'ann\u00e9e suivante vous gagnez des int\u00e9r\u00eats sur un montant plus \u00e9lev\u00e9. La boule de neige grossit.",
+    va:"= Solde final", vp:"= Capital initial", vp2:"= Capital initial", vr:"= Taux annuel", vr2:"= Taux annuel", vn:"= Ann\u00e9es",
+    s1n:"01 — Investir", s1h:"Planter la graine", s1p:"D\u00e9posez votre capital de d\u00e9part. M\u00eame un montant modeste devient significatif avec le temps — commencer importe plus que le montant.",
+    s2n:"02 — Gagner", s2h:"Obtenir vos premiers rendements", s2p:"Votre argent rapporte des int\u00e9r\u00eats au taux choisi — annuellement, trimestriellement, mensuellement. Ces rendements sont cr\u00e9dit\u00e9s sur votre compte.",
+    s3n:"03 — Composer", s3h:"R\u00e9investir automatiquement", s3p:"Ces rendements font d\u00e9sormais partie de votre solde. Au prochain cycle, ils rapportent des int\u00e9r\u00eats \u00e0 leur tour. Votre argent commence \u00e0 travailler pour vous.",
+    s4n:"04 — R\u00e9p\u00e9ter", s4h:"La boule de neige", s4p:"Chaque ann\u00e9e l'effet s'acc\u00e9l\u00e8re. Les premi\u00e8res ann\u00e9es semblent plates. Les derni\u00e8res ann\u00e9es sont quasi-verticales. Le temps est votre meilleur atout.",
+    "calc-tag":"Calculatrice interactive", "calc-h2":"Visualisez la croissance de votre argent.",
+    lp:"Investissement initial", lr:"Taux annuel", ly:"Dur\u00e9e", lm:"Versement mensuel",
+    rb:"Solde final", rc:"Total vers\u00e9", ri:"Int\u00e9r\u00eats g\u00e9n\u00e9r\u00e9s",
+    lc:"Versements", lt:"Solde total",
+    "ins-tag":"Points cl\u00e9s", "ins-h2":"Trois choses \u00e0 retenir.",
+    i1h:"Le temps bat la mise", i1p:"Investir 5k \u00e0 25 ans surpasse 10k \u00e0 35 ans. Commencer t\u00f4t est la d\u00e9cision financi\u00e8re la plus impactante que vous puissiez prendre.",
+    i2h:"Le taux compte sur la dur\u00e9e", i2p:"Passer de 5% \u00e0 8% semble modeste. Sur 30 ans, cela peut doubler le r\u00e9sultat. Cherchez toujours le meilleur taux disponible.",
+    i3h:"La dette fonctionne \u00e0 l'inverse", i3p:"La m\u00eame force exponentielle s'applique aux dettes. Les pr\u00eats \u00e0 taux \u00e9lev\u00e9 composent contre vous. Remboursez-les avant d'investir.",
+    footer:"Une illustration simple d'un principe puissant.",
+    yrs:"ans", mo:"/mois", cur:"", now:"Maintenant", yr:"An "
+  }
+};
+
+var lang = 'en';
+
+function setLang(l) {
+  lang = l;
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-fr').classList.toggle('active', l === 'fr');
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var k = el.dataset.i18n;
+    if (T[l][k] !== undefined) el.textContent = T[l][k];
+  });
+  updateCalc();
+}
+
+var fmt = function(v) { return '\u20ac' + Math.round(v).toLocaleString('fr-FR'); };
+
+function buildData(p, r, y, m) {
+  var labels = [], contrib = [], balance = [];
+  var bal = p, tot = p;
+  for (var i = 0; i <= y; i++) {
+    labels.push(i === 0 ? T[lang].now : T[lang].yr + i);
+    contrib.push(Math.round(tot));
+    balance.push(Math.round(bal));
+    if (i < y) { bal = bal * (1 + r / 100) + m * 12; tot += m * 12; }
+  }
+  return { labels: labels, contrib: contrib, balance: balance, tot: tot };
+}
+
+var myChart = null;
+
+function updateCalc() {
+  var rp = document.getElementById('rp');
+  var rr = document.getElementById('rr');
+  var ry = document.getElementById('ry');
+  var rm = document.getElementById('rm');
+  if (!rp || !rr || !ry || !rm) return;
+
+  var p = +rp.value, r = +rr.value, y = +ry.value, m = +rm.value;
+  var t = T[lang];
+
+  document.getElementById('vp').textContent = fmt(p);
+  document.getElementById('vr').textContent = r + '%';
+  document.getElementById('vy').textContent = y + ' ' + t.yrs;
+  document.getElementById('vm').textContent = '\u20ac' + m + t.mo;
+
+  var d = buildData(p, r, y, m);
+  var final = d.balance[d.balance.length - 1];
+  var contributed = Math.round(d.tot);
+
+  document.getElementById('rb').textContent = fmt(final);
+  document.getElementById('rc').textContent = fmt(contributed);
+  document.getElementById('ri').textContent = fmt(final - contributed);
+
+  if (myChart) {
+    myChart.data.labels = d.labels;
+    myChart.data.datasets[0].data = d.contrib;
+    myChart.data.datasets[1].data = d.balance;
+    myChart.update('none');
+  } else {
+    var canvas = document.getElementById('chart');
+    if (!canvas) return;
+    myChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: d.labels,
+        datasets: [
+          { label: 'Contributed', data: d.contrib, borderColor: '#c5c3be', backgroundColor: 'rgba(197,195,190,0.2)', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 1.5 },
+          { label: 'Balance', data: d.balance, borderColor: '#1a7a4a', backgroundColor: 'rgba(26,122,74,0.1)', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { mode: 'index', intersect: false, callbacks: { label: function(ctx) { return ' ' + fmt(ctx.parsed.y); } } }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#999', font: { size: 11 }, maxTicksLimit: 10 } },
+          y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#999', font: { size: 11 }, callback: function(v) { return '\u20ac' + (v >= 1000 ? Math.round(v/1000) + 'k' : v); } } }
+        }
+      }
+    });
+  }
+}
+
+document.getElementById('rp').addEventListener('input', updateCalc);
+document.getElementById('rr').addEventListener('input', updateCalc);
+document.getElementById('ry').addEventListener('input', updateCalc);
+document.getElementById('rm').addEventListener('input', updateCalc);
+
+updateCalc();
+
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+</script>
+</body>
+</html>
